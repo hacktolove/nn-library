@@ -2,6 +2,14 @@
 
 A neural network library built from scratch in NumPy — no TensorFlow, no PyTorch. Includes a Gradio web app for training and evaluating models on CSV or image folder datasets.
 
+## Demo
+
+A walkthrough of the Gradio app: loading a dataset, configuring and training a model, and running predictions.
+
+<video src="https://github.com/hacktolove/nn-library/raw/main/demo.mp4" controls muted playsinline width="100%"></video>
+
+> If the player doesn't load, [watch `demo.mp4` directly](https://github.com/hacktolove/nn-library/raw/main/demo.mp4).
+
 ## Features
 
 - **Core network**: dense layers, forward/backward propagation, Xavier/He weight initialization, dropout.
@@ -23,6 +31,7 @@ A neural network library built from scratch in NumPy — no TensorFlow, no PyTor
 app.py                  Gradio web app (training + prediction UI)
 main.py                 Script entry point, trains a model from config.yaml
 config.yaml             Dataset/model/training config for main.py
+demo.mp4                Screen recording of the Gradio app (linked from Demo above)
 
 core/
   network.py            MLP: builds layers, compiles, fit/predict/evaluate

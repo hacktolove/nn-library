@@ -5,3 +5,6 @@ __pycache__/
 *.pyc
 
 plots/output/
+
+# large source recording (demo.mp4 is the committed version)
+demo.mov
