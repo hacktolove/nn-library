@@ -1,0 +1,63 @@
+dataset:
+  # "tabular" (CSV, default) | "image_folder" | "idx_url"
+  type: "tabular"
+
+  url: "cleaned_datasets/cleaned_insurance.csv"
+  target: "charges"
+
+  # "Regression" | "Binary Classification" | "Multiclass Classification"
+  # (image_folder / idx_url only support the latter two)
+  task: "Regression"
+
+  test_size: 0.2
+  eval_size: 0.1
+
+  random_state: 42
+
+  # --- type: "image_folder" ---
+  # image_folder_path: "cleaned_datasets/images"   # one subfolder per class
+  # image_size: [32, 32]                           # [width, height]
+  # color_mode: "L"                                # "L" (grayscale) | "RGB"
+
+  # --- type: "idx_url" ---
+  # MNIST-style gzip-compressed IDX ubyte files, one URL each
+  # (downloads are cached under cache/idx_datasets/). eval_size
+  # carves an eval split out of the train portion; the test
+  # portion is used as-is (not re-split).
+  # train_images_url: "https://storage.googleapis.com/cvdf-datasets/mnist/train-images-idx3-ubyte.gz"
+  # train_labels_url: "https://storage.googleapis.com/cvdf-datasets/mnist/train-labels-idx1-ubyte.gz"
+  # test_images_url: "https://storage.googleapis.com/cvdf-datasets/mnist/t10k-images-idx3-ubyte.gz"
+  # test_labels_url: "https://storage.googleapis.com/cvdf-datasets/mnist/t10k-labels-idx1-ubyte.gz"
+
+
+model:
+  layers: [5, 8, 16, 1]
+
+  hidden_activation: "relu"
+  # output_activation and the loss are derived from `dataset.task`
+
+  dropout_rate: 0.0
+
+  # "auto" (He for ReLU hidden layers, Xavier otherwise) | "xavier" | "he"
+  weight_init: "auto"
+
+
+training:
+  epochs: 500
+  batch_size: 32
+
+
+optimizer:
+  name: "adam"
+  learning_rate: 0.01
+
+scheduler:
+  name: "step"
+  decay_rate: 0.99
+  step_size: 50
+  drop_rate: 0.5 
+
+
+regularization:
+  name: "l2"
+  lambda: 0.01

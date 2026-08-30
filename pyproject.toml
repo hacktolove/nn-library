@@ -1,0 +1,17 @@
+[project]
+name = "nn-library"
+version = "0.1.0"
+description = "From-scratch NumPy neural network library with a Gradio training UI"
+requires-python = ">=3.12"
+dependencies = [
+    "gradio>=6.26",
+    "numpy>=2.5",
+    "pandas>=3.0",
+    "scikit-learn>=1.9",
+    "matplotlib>=3.11",
+    "pyyaml>=6.0",
+    "pillow>=12.0",
+]
+
+[tool.uv]
+package = false
