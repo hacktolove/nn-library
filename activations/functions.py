@@ -31,9 +31,10 @@ class Linear(Activation):
 
 class Sigmoid(Activation):
     def forward(self, Z):
-        return 1/(1+np.exp(-Z))
+        return 1 / (1 + np.exp(-Z) )
     def backward(self, Z):
-        return (1/(1+np.exp(-Z))) * (1-1/(1+np.exp(-Z)))
+        sigmoid = self.forward(Z)
+        return sigmoid * (1-sigmoid)
 
 class ReLU(Activation):
     def forward(self, Z): 
@@ -55,8 +56,5 @@ class Softmax(Activation):
         return exp_z / np.sum(exp_z, axis=-1, keepdims=True)
 
     def backward(self, Z):
-        # Paired with CrossEntropy, which returns the fused
-        # (y_pred - y_true) gradient directly, so the activation's
-        # own backward is a pass-through (see Linear/MSE for the
-        # same pattern).
+        # I combined Softmax with Cross entropy.
         return np.ones_like(Z)

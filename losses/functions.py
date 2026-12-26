@@ -49,15 +49,14 @@ class BinaryCrossEntropy(Loss):
 
         y_pred = np.clip(y_pred, eps, 1 - eps)
 
-        # dL / dy_pred
-        return (y_pred - y_true) / (y_pred * (1 - y_pred) * n)
+        gradient = (y_pred - y_true) / (y_pred * (1 - y_pred) )
+        return gradient/n 
 
 
 class CrossEntropy(Loss):
 
     def forward(self, y_pred, y_true):
-        # y_pred is already softmax probabilities (the output
-        # layer's Softmax activation runs before the loss sees it)
+        # epsilon to prevent log(0)
         eps = 1e-15
 
         loss = -np.sum(
@@ -70,6 +69,4 @@ class CrossEntropy(Loss):
     def backward(self, y_pred, y_true):
         n = y_true.shape[0]
 
-        # Fused softmax + cross-entropy gradient; Softmax.backward
-        # is a pass-through so this reaches the layer unchanged.
         return (y_pred - y_true) / n

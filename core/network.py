@@ -112,10 +112,13 @@ class MLP:
                         dl_dy = layer.backward(dl_dy)
 
 
+                    # get each layer : w and b
                     params = self.get_params()
 
+                    # get each layer : dw and db
                     grads = self.get_grads()
 
+                    # update weights and biases for each layer
                     self.optimizer.update(params, grads , learning_rate)
 
                 epoch_loss /= len(generator)
@@ -144,6 +147,36 @@ class MLP:
         loss =  self.loss.forward(y_pred , y)
 
         return self.get_metrics(loss , y , y_pred , self.output_activation)
+
+    def get_params(self):
+        params = []
+
+        for layer in self.layers:
+            if hasattr(layer, "W"):
+                params.extend([
+                    layer.W,
+                    layer.b
+                ])
+
+        return params
+
+    def get_grads(self):
+        grads = []
+
+        for layer in self.layers:
+            if hasattr(layer, "W"):
+
+                dW = layer.dL_dw
+
+                if self.regularization is not None:
+                    dW = dW + self.regularization.backward(layer.W)
+
+                grads.extend([
+                    dW,
+                    layer.dL_db
+                ])
+
+        return grads
 
     def get_metrics(self,loss , y , y_pred , output_activation):
         # -------------------------
@@ -279,32 +312,4 @@ class MLP:
             }
 
 
-    def get_params(self):
-        params = []
 
-        for layer in self.layers:
-            if hasattr(layer, "W"):
-                params.extend([
-                    layer.W,
-                    layer.b
-                ])
-
-        return params
-
-    def get_grads(self):
-        grads = []
-
-        for layer in self.layers:
-            if hasattr(layer, "W"):
-
-                dW = layer.dL_dw
-
-                if self.regularization is not None:
-                    dW = dW + self.regularization.backward(layer.W)
-
-                grads.extend([
-                    dW,
-                    layer.dL_db
-                ])
-
-        return grads

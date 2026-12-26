@@ -81,11 +81,7 @@ class Adam(Optimizer):
             )
 
             # Update
-            param -= (
-                lr
-                * m_hat
-                / (np.sqrt(v_hat) + self.epsilon)
-            )
+            param -= ( lr * m_hat / ( np.sqrt(v_hat) + self.epsilon ))
 
 
 class RMSprop(Optimizer):
